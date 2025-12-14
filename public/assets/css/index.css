@@ -1,0 +1,373 @@
+:root {
+    --color-primary-dark: #099268;
+    --color-primary: #20c997;
+    --color-primary-light: #63e6be;
+    --color-secondary: #007bff;
+
+    --color-maroon-dark: var(--color-primary-dark);
+    --color-maroon: var(--color-primary);
+    --color-maroon-light: var(--color-primary-light);
+    --color-gold: var(--color-primary);
+    --color-gold-light: var(--color-primary-light);
+
+    --color-background: #f8f9fa;
+    --color-background-dark: #343a40;
+    --color-foreground: #f0f0f0;
+    --color-card: #ffffff;
+    --color-card-foreground: #495057;
+
+    --navbar-height: 70px;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-background-dark); /* Teks default sekarang gelap */
+    position: relative;
+}
+
+.navbar-custom {
+    /* Navbar sekarang terang */
+    background-color: rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1); /* Border gelap tipis */
+}
+
+.navbar-dark .navbar-brand {
+    color: var(--color-primary-dark); /* Warna brand utama (teal tua) */
+    font-weight: 700;
+}
+
+.navbar-dark .navbar-brand:hover {
+    color: var(--color-primary);
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(0, 0, 0, 0.7); /* Teks link navbar gelap */
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link.active {
+    color: var(--color-primary); /* Warna aktif/hover (teal) */
+}
+
+.navbar-toggler {
+    border-color: rgba(32, 201, 151, 0.5); /* Border toggler teal */
+}
+
+.navbar-toggler-icon {
+    /* Ikon toggler teal */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(32, 201, 151, 0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.bg-gradient-hero {
+    /* Gradien latar hero yang ringan */
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        var(--color-background) 50%,
+        #ffffff
+    );
+}
+
+.bg-gradient-primary {
+    /* Gradien latar benefit yang ringan */
+    background: linear-gradient(135deg, var(--color-background), #e6f9f4);
+}
+
+.bg-gradient-accent {
+    /* Gradien aksen (tombol, dll) */
+    background: linear-gradient(
+        90deg,
+        var(--color-primary),
+        var(--color-primary-light)
+    );
+}
+
+.bg-maroon-dark {
+    background-color: var(--color-maroon-dark); /* Alias ke teal tua */
+}
+
+.bg-card {
+    background-color: var(--color-card); /* Putih */
+}
+
+.bg-card-60 {
+    background-color: rgba(
+        255,
+        255,
+        255,
+        0.6
+    ); /* Latar kartu putih transparan */
+}
+
+.bg-card-80 {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.bg-muted-30 {
+    background-color: rgba(0, 0, 0, 0.05); /* Latar 'muted' abu-abu tipis */
+}
+
+/* === Teks === */
+.text-gold {
+    color: var(--color-gold); /* Alias ke teal */
+}
+
+.text-gold-light {
+    color: var(--color-gold-light); /* Alias ke teal muda */
+}
+
+.text-card-foreground {
+    color: var(--color-card-foreground);
+}
+
+/* Teks kartu sekarang gelap */
+.text-card-foreground-60 {
+    color: rgba(73, 80, 87, 0.6);
+}
+
+.text-card-foreground-80 {
+    color: rgba(73, 80, 87, 0.8);
+}
+
+.text-card-foreground-90 {
+    color: rgba(73, 80, 87, 0.9);
+}
+
+/* Teks ini tetap terang (untuk footer) */
+.text-foreground {
+    color: var(--color-foreground);
+}
+
+.text-foreground-70 {
+    color: rgba(240, 240, 240, 0.7);
+}
+
+.text-foreground-80 {
+    color: rgba(240, 240, 240, 0.8);
+}
+
+.btn-gradient-accent {
+    background: linear-gradient(
+        90deg,
+        var(--color-primary),
+        var(--color-primary-light)
+    );
+    border: 0;
+    color: #ffffff; /* Teks putih di atas tombol teal */
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.btn-gradient-accent:hover {
+    color: #ffffff;
+    box-shadow: 0 0 20px rgba(32, 201, 151, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-outline-gold {
+    /* Alias ke outline-primary (teal) */
+    --bs-btn-color: var(--color-primary);
+    --bs-btn-border-color: var(--color-primary);
+    --bs-btn-hover-color: #ffffff; /* Teks putih saat hover */
+    --bs-btn-hover-bg: var(--color-primary);
+    --bs-btn-hover-border-color: var(--color-primary);
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: var(--color-primary);
+    --bs-btn-active-border-color: var(--color-primary);
+    border-width: 2px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-gold:hover {
+    transform: translateY(-2px);
+}
+
+.shadow-card {
+    /* Bayangan lebih lembut untuk tema terang */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.shadow-glow {
+    box-shadow: 0 0 20px rgba(32, 201, 151, 0.3);
+}
+
+.drop-shadow-glow {
+    filter: drop-shadow(0 0 15px rgba(32, 201, 151, 0.4));
+}
+
+.backdrop-blur-sm {
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.animate-float {
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.animate-fade-in {
+    animation: fade-in 1s ease-out forwards;
+}
+
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-slide-up {
+    animation: slide-up 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+.transition-all {
+    transition: all 0.3s ease-in-out;
+}
+
+.group:hover .group-hover-translate-x-1 {
+    transform: translateX(4px);
+}
+
+.group:hover .group-hover-scale-110 {
+    transform: scale(1.1);
+}
+
+#hero {
+    min-height: 100vh;
+}
+
+.hero-decorative-blur {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.2; /* Dibuat sedikit lebih terlihat di bg terang */
+    z-index: 0;
+}
+
+.w-2-h-2 {
+    width: 0.5rem;
+    height: 0.5rem;
+}
+
+.border-l-gold {
+    border-left: 4px solid var(--color-gold); /* Alias ke teal */
+}
+
+.stats-card:hover {
+    border-color: rgba(32, 201, 151, 0.4) !important;
+    box-shadow: 0 0 20px rgba(32, 201, 151, 0.4);
+    transform: translateY(-4px);
+}
+
+.decorative-bar {
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-gold),
+        /* Alias ke teal */ transparent
+    );
+}
+
+.program-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 30px rgba(32, 201, 151, 0.3);
+}
+
+.program-header-1 {
+    background-image: linear-gradient(
+        to bottom right,
+        var(--color-maroon),
+        var(--color-maroon-dark)
+    );
+}
+
+.program-header-2 {
+    background-image: linear-gradient(
+        to bottom right,
+        var(--color-maroon-light),
+        var(--color-maroon)
+    );
+}
+
+.program-header-3 {
+    /* Menggunakan warna sekunder (biru) agar berbeda */
+    background-image: linear-gradient(
+        to bottom right,
+        var(--color-secondary),
+        #0056b3
+    );
+}
+
+.w-1-5-h-1-5 {
+    width: 0.375rem;
+    height: 0.375rem;
+}
+
+.footer-link {
+    color: var(--color-foreground-80);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+    color: var(--color-gold);
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    background-color: var(--color-card);
+    color: var(--color-background-dark); /* Ikon gelap di atas bg putih */
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    background-color: var(--color-gold);
+    color: #ffffff; /* Ikon putih di atas bg teal */
+}
+
+.border-top-white-20 {
+    /* Tetap 'white' karena footer sekarang gelap */
+    border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+}

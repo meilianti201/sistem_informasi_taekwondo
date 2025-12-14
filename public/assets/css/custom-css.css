@@ -1,0 +1,369 @@
+:root {
+    --sidebar-width: 280px;
+    --sidebar-collapsed-width: 72px;
+
+    /* Elegant Green Palette */
+    --brand-primary: #2ecc71;
+    --brand-primary-light: #b6f0d2;
+    --brand-primary-dark: #1b9448;
+
+    /* Backgrounds */
+    --bg-body: linear-gradient(180deg, #f7faf9 0%, #e8f9ee 100%);
+    /* Subtle green gradient */
+    --sidebar-bg: linear-gradient(180deg, #f9fff9 0%, #e8f9ee 100%);
+    --nav-link-hover-bg: rgba(46, 204, 113, 0.1);
+    --nav-link-active-bg: rgba(46, 204, 113, 0.15);
+
+    /* Text colors */
+    --text-dark: #1b1f24;
+    --text-muted: #6b7280;
+    --nav-link: #2f4f4f;
+    --nav-link-active: var(--brand-primary);
+
+    /* Cards, shadows, radii */
+    --card-radius: 14px;
+    --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Layout */
+html,
+body {
+    background: var(--bg-body);
+    font-family: "Poppins", sans-serif;
+}
+
+.layout {
+    min-height: 100vh;
+}
+
+/* Sidebar */
+#sidebarOffcanvas {
+    width: var(--sidebar-width);
+    transition: width 0.25s ease-in-out;
+    background: var(--sidebar-bg);
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.05);
+    min-height: 100vh;
+    color: var(--text-dark);
+    border-right: 1px solid rgba(46, 204, 113, 0.1);
+}
+
+/* Sidebar toggle */
+#sidebarOffcanvas .sidebar-toggle {
+    padding: 0.375rem 0.5rem;
+    border: 1px solid rgba(46, 204, 113, 0.15);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    transition: all 0.2s ease;
+}
+
+#sidebarOffcanvas .sidebar-toggle:hover {
+    background: rgba(46, 204, 113, 0.1);
+}
+
+/* Nav links */
+#sidebarOffcanvas .nav-link {
+    color: var(--nav-link);
+    padding: 0.7rem 0.9rem;
+    border-left: 3px solid transparent;
+    border-radius: 10px;
+    margin: 0.2rem 0.5rem;
+    display: flex;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+#sidebarOffcanvas .nav-link i {
+    width: 1.4rem;
+    font-size: 1.1rem;
+    color: var(--brand-primary-dark);
+    transition: color 0.2s ease;
+}
+
+#sidebarOffcanvas .nav-link:hover {
+    background: var(--nav-link-hover-bg);
+    color: var(--brand-primary-dark);
+}
+
+#sidebarOffcanvas .nav-link.active {
+    background: var(--nav-link-active-bg);
+    border-left-color: var(--brand-primary);
+    color: var(--brand-primary-dark);
+    font-weight: 600;
+}
+
+#sidebarOffcanvas .nav-link.active i {
+    color: var(--brand-primary);
+}
+
+/* Card & navbar adjustments */
+.card {
+    border: none;
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow-sm);
+    background: #ffffff;
+}
+
+.navbar {
+    backdrop-filter: saturate(180%) blur(12px);
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.bg-green {
+    background: linear-gradient(180deg, #f9fff9 0%, #e8f9ee 100%) !important;
+    color: var(--text-dark) !important;
+}
+
+/* Native Select Elements Theming */
+select.form-select,
+select.form-control {
+    background-color: var(--sidebar-bg) !important;
+    border-color: rgba(46, 204, 113, 0.25) !important;
+    color: var(--text-dark) !important;
+    border-radius: 8px !important;
+    box-shadow: var(--shadow-sm) !important;
+    transition: all 0.2s ease;
+}
+
+select.form-select:focus,
+select.form-control:focus {
+    border-color: var(--brand-primary) !important;
+    box-shadow: 0 0 0 0.25rem rgba(46, 204, 113, 0.25) !important;
+}
+
+select.form-select option,
+select.form-control option {
+    background-color: var(--sidebar-bg) !important;
+    color: var(--text-dark) !important;
+}
+
+select.form-select option:hover,
+select.form-control option:hover {
+    background-color: var(--brand-primary) !important;
+    color: white !important;
+}
+
+/* Tooltips */
+
+.tooltip-inner {
+    background: var(--brand-primary-dark);
+    color: #fff;
+}
+
+.tooltip.bs-tooltip-auto[data-popper-placement^="right"]
+    .tooltip-arrow::before {
+    border-right-color: var(--brand-primary-dark);
+}
+
+.tooltip.bs-tooltip-auto[data-popper-placement^="left"] .tooltip-arrow::before {
+    border-left-color: var(--brand-primary-dark);
+}
+
+.tooltip.bs-tooltip-auto[data-popper-placement^="top"] .tooltip-arrow::before {
+    border-top-color: var(--brand-primary-dark);
+}
+
+.tooltip.bs-tooltip-auto[data-popper-placement^="bottom"]
+    .tooltip-arrow::before {
+    border-bottom-color: var(--brand-primary-dark);
+}
+
+/* Typography */
+.text-muted-2 {
+    color: var(--text-muted) !important;
+}
+
+.section-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* Collapsed sidebar behavior */
+.layout.has-collapsed-sidebar #sidebarOffcanvas,
+.sidebar-collapsed #sidebarOffcanvas {
+    width: var(--sidebar-collapsed-width) !important;
+}
+
+.layout.has-collapsed-sidebar #sidebarOffcanvas .nav-link span.label,
+.sidebar-collapsed #sidebarOffcanvas .nav-link span.label {
+    display: none;
+}
+
+.layout.has-collapsed-sidebar #sidebarOffcanvas .nav-link,
+.sidebar-collapsed #sidebarOffcanvas .nav-link {
+    text-align: center;
+}
+
+.layout.has-collapsed-sidebar #sidebarOffcanvas .nav-link i,
+.sidebar-collapsed #sidebarOffcanvas .nav-link i {
+    margin-right: 0 !important;
+}
+
+.layout.has-collapsed-sidebar #sidebarOffcanvas .px-3.text-uppercase,
+.sidebar-collapsed #sidebarOffcanvas .px-3.text-uppercase {
+    display: none;
+}
+
+.layout.has-collapsed-sidebar #sidebarOffcanvas .sidebar-topbar-title,
+.sidebar-collapsed #sidebarOffcanvas .sidebar-topbar-title {
+    visibility: hidden;
+    width: 0;
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+    .layout.has-collapsed-sidebar #sidebarOffcanvas {
+        width: var(--sidebar-width) !important;
+    }
+
+    #sidebarOffcanvas .nav-link span.label {
+        display: inline !important;
+    }
+
+    #sidebarOffcanvas {
+        --bs-offcanvas-width: 100vw;
+        width: 100vw !important;
+    }
+}
+
+@media (min-width: 992px) {
+    #sidebarOffcanvas {
+        visibility: visible !important;
+        transform: none !important;
+        position: static !important;
+        display: block !important;
+    }
+}
+
+.btn-outline-secondary {
+    color: var(--brand-primary) !important;
+    border-color: var(--brand-primary) !important;
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--brand-primary) !important;
+    color: white !important;
+}
+
+.btn-outline-secondary:active,
+.btn-outline-secondary:focus {
+    background-color: var(--brand-primary) !important;
+    border-color: var(--brand-primary) !important;
+    color: white !important;
+    box-shadow: 0 0 0 0.25rem rgba(46, 204, 113, 0.25) !important;
+}
+
+/* --- Header Theming to Match Sidebar --- */
+
+/* Brand text styling */
+.brand-text {
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    background: linear-gradient(
+        90deg,
+        var(--brand-primary-dark),
+        var(--brand-primary)
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    /* Ensures proper fallback */
+    font-family: "Poppins", "Segoe UI", sans-serif;
+}
+
+header.navbar.bg-green {
+    background: var(--sidebar-bg) !important;
+    border-bottom: 1px solid rgba(46, 204, 113, 0.1) !important;
+    box-shadow: var(--shadow-sm) !important;
+    color: var(--text-dark) !important;
+}
+
+/* Navbar brand and text */
+header.navbar.bg-green .navbar-brand span {
+    color: var(--text-dark) !important;
+    font-weight: 600;
+}
+
+/* Navbar buttons (hamburger + dropdown) */
+header.navbar.bg-green .btn-outline-secondary {
+    color: var(--brand-primary-dark) !important;
+    border-color: rgba(46, 204, 113, 0.25) !important;
+    background: rgba(46, 204, 113, 0.1) !important;
+    /* soft green tint */
+    backdrop-filter: blur(8px);
+    transition: all 0.2s ease;
+}
+
+header.navbar.bg-green .btn-outline-secondary:hover,
+header.navbar.bg-green .btn-outline-secondary:focus,
+header.navbar.bg-green .btn-outline-secondary:active {
+    background: rgba(46, 204, 113, 0.2) !important;
+    /* slightly stronger tint */
+    border-color: var(--brand-primary) !important;
+    color: var(--brand-primary-dark) !important;
+    box-shadow: 0 0 0 0.25rem rgba(46, 204, 113, 0.15) !important;
+}
+
+/* Dropdown styling to blend with sidebar */
+header.navbar.bg-green .dropdown-menu {
+    background: linear-gradient(180deg, #f9fff9 0%, #e8f9ee 100%) !important;
+    /* same as sidebar */
+    border: 1px solid rgba(46, 204, 113, 0.1) !important;
+    box-shadow: var(--shadow-sm) !important;
+    border-radius: 14px !important;
+    backdrop-filter: blur(8px);
+    padding: 0.3rem !important;
+}
+
+/* Dropdown items */
+header.navbar.bg-green .dropdown-item {
+    color: var(--text-dark) !important;
+    border-radius: 10px !important;
+    transition: all 0.2s ease !important;
+}
+
+header.navbar.bg-green .dropdown-item:hover {
+    background: rgba(46, 204, 113, 0.1) !important;
+    color: var(--brand-primary-dark) !important;
+}
+
+/* DataTables Pagination Theming for Bootstrap 5 */
+.pagination .page-item .page-link {
+    border-radius: 0.25rem !important;
+    margin: 0 2px !important;
+    border: 1px solid transparent !important;
+    color: var(--text-dark) !important;
+}
+
+.pagination .page-item .page-link:hover {
+    background: var(--nav-link-hover-bg) !important;
+    border-color: var(--nav-link-hover-bg) !important;
+    color: var(--text-dark) !important;
+}
+
+.pagination .page-item.active .page-link {
+    background: var(--brand-primary) !important;
+    color: white !important;
+    border-color: var(--brand-primary) !important;
+}
+
+.pagination .page-item.disabled .page-link {
+    background: transparent !important;
+    color: var(--text-muted) !important;
+    border-color: transparent !important;
+}
+
+.pagination .page-item:not(.active) .page-link {
+    background-color: #fff !important;
+    color: var(--text-dark) !important;
+    border: 1px solid #dee2e6 !important;
+}
+
+table.dataTable thead th,
+table.dataTable tfoot th,
+table.dataTable tbody td {
+    text-align: center !important;
+    vertical-align: middle !important;
+}
